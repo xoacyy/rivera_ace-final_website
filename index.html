@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ace Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="menu-backdrop"></div>
+
+    <nav>
+        <div class="navbar">
+            <a href="#" class="logo">Ace's Website</a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#aboutme">About Me</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="home" id="home">
+        <div class="box home-content">
+
+            <div class="homeimage">
+                <img src="images/f1.JPG">
+            </div>
+
+            <div>
+                <h2>"Designing Visual Stories That Speak Clearly"</h3>
+                <h1>Hello👋, I'm Ace Rivera</h1>
+                <h3>Information Technology Student</h3>
+                <p>from PHINMA Araullo University</p>
+
+                <button class="reveal-btn" onclick="openResume()">
+                View Resume
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+    <div id="resumeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeResume()">&times;</span>
+            <img src="images/resume.jpg" alt="Resume">
+
+            <a href="images/resume.jpg" download class="download-btn">
+            Download Resume
+            </a>
+        </div>
+    </div>
+
+    <section class="aboutme" id="aboutme">
+        <div class="box aboutme-content">
+
+            <div class="aboutme-text">
+                <h1>About Me</h1>
+                <p>18-year-old college student from Concepcion, Zaragoza, Nueva Ecija and currently taking up Information Technology at Phinma Araullo University.</p>
+                <p>I am a creative and motivated individual with a strong passion for graphic design and visual art. I enjoy creating simple yet meaningful designs using Canva and basic editing tools, focusing on logos, posters, and photo manipulation.</p>
+                <p>I am always eager to learn and improve my skills, especially in exploring different styles, colors, and design ideas. I value creativity, focus, and continuous personal growth, which help me develop both as a student and an aspiring designer.</p>
+                <p>My goal is to become a professional graphic designer in the future and use my creativity to produce impactful and visually engaging designs.</p>
+            </div>
+
+            <div class="aboutme-image">
+                <img src="images/f2.JPG">
+            </div>
+
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <h1 class="box">Featured Projects</h1>
+        <div class="container">
+            <div class="card">
+                <div class="img-box">
+                <img src="images/p1.jpg" alt="Photo 1">
+                </div>
+                <p>This layout features a bold, patriotic color scheme and a dynamic collage of photographic textures and graphic overlays to convey a sense of civic urgency and national identity.</p>
+            </div>
+
+            <div class="card">
+                <div class="img-box">
+                <img src="images/p2.jpg" alt="Photo 2">
+                </div>
+                <p>A soft, airy aesthetic is achieved through a pastel green gradient background and playful, fluid character illustrations that emphasize movement and energy.</p>
+            </div>
+
+            <div class="card">
+                <div class="img-box">
+                <img src="images/p3.jpg" alt="Photo 3">
+                </div>
+                <p>The design employs a sophisticated, vintage-inspired parchment texture with a structured split-column layout and classical imagery to evoke a formal, academic tone.</p>
+            </div>
+
+            <div class="card">
+                <div class="img-box">
+                <img src="images/p4.jpg" alt="Photo 4">
+                </div>
+                <p>The design utilizes a vibrant, high-contrast yellow color palette with organized rectangular modules and stylized 3D crystal illustrations to create a modern, educational aesthetic.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="box">
+            <h1>Get in Touch</h1>
+            <h3>Feel free to click and reach out to me anytime. I'm open for opportunities, collaborations, or just a friendly chat.</h3>
+
+            <div class="contact-links">
+                <a href="mailto:acru.rivera.au@phinmaed.com">Email</a>
+                <a href="https://www.facebook.com/share/18CErFauF7/?mibextid=wwXIfr" target="_blank">Facebook</a>
+                <a href="https://www.instagram.com/xo.acy" target="_blank">Instagram</a>
+                <a>No. 09386119970</a>
+            </div>
+        </div>
+    </section>
+
+<script>
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const menuBackdrop = document.querySelector('.menu-backdrop');
+
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active'); 
+        navLinks.classList.toggle('active');
+        menuBackdrop.classList.toggle('active');
+    });
+
+    menuBackdrop.addEventListener('click', () => {
+        hamburger.classList.remove('active'); 
+        navLinks.classList.remove('active');
+        menuBackdrop.classList.remove('active');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('active'); 
+            navLinks.classList.remove('active');
+            menuBackdrop.classList.remove('active');
+        });
+    });
+
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', () => {
+           if (window.innerWidth <= 768) {
+                card.classList.toggle('active');
+            }
+        });
+    });
+</script>
+
+<script>
+function openResume() {
+    document.getElementById("resumeModal").style.display = "flex";
+}
+
+function closeResume() {
+    document.getElementById("resumeModal").style.display = "none";
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("resumeModal");
+    if (event.target === modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
